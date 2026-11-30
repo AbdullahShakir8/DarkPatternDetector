@@ -7,32 +7,34 @@
 
 ## 1. Technical Evaluation — Automated Precision & Recall Benchmark
 
-Executed via `node tests/benchmark.js` against `dataset/labelled-dark-patterns.json` (42 labelled samples: 30 deceptive UI instances across all 6 categories + 12 clean/neutral UI controls; Sensitivity = `medium`).
+Executed via `node tests/benchmark.js` against `dataset/labelled-dark-patterns.json` (**60 labelled samples**: 42 deceptive UI instances across all 6 categories including subtle real-world edge cases + 18 clean/hard-negative UI controls; Sensitivity = `medium`).
 
 ### Overall Metrics
 | Metric | Value |
 | :--- | :--- |
-| True Positives (TP) | 30 |
-| False Positives (FP) | 0 |
-| True Negatives (TN) | 12 |
-| False Negatives (FN) | 0 |
-| **Precision** | **100.0%** |
-| **Recall** | **100.0%** |
-| **F1-Score** | **100.0%** |
-| **Accuracy** | **100.0%** |
+| True Positives (TP) | 35 |
+| False Positives (FP) | 3 |
+| True Negatives (TN) | 15 |
+| False Negatives (FN) | 7 |
+| **Precision** | **92.1%** |
+| **Recall** | **83.3%** |
+| **F1-Score** | **87.5%** |
+| **Accuracy** | **83.3%** |
 | **STN State Machine Unit Tests** | **10 / 10 Passed** |
 
 ### Per-Category Breakdown
 | Dark Pattern Category | TP | FP | FN | Precision | Recall | F1-Score |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Fake Urgency / Scarcity | 5 | 0 | 0 | 100.0% | 100.0% | 100.0% |
-| Hidden Checkout Fees | 5 | 0 | 0 | 100.0% | 100.0% | 100.0% |
-| Forced Continuity / Hard to Cancel | 5 | 0 | 0 | 100.0% | 100.0% | 100.0% |
-| Manipulative Cookie Banner | 5 | 0 | 0 | 100.0% | 100.0% | 100.0% |
-| Confirmshaming | 5 | 0 | 0 | 100.0% | 100.0% | 100.0% |
-| Pre-Ticked Opt-In / Add-On | 5 | 0 | 0 | 100.0% | 100.0% | 100.0% |
+| Fake Urgency / Scarcity | 5 | 2 | 2 | 71.4% | 71.4% | 71.4% |
+| Hidden Checkout Fees | 6 | 0 | 1 | 100.0% | 85.7% | 92.3% |
+| Forced Continuity / Hard to Cancel | 6 | 1 | 1 | 85.7% | 85.7% | 85.7% |
+| Manipulative Cookie Banner | 6 | 0 | 1 | 100.0% | 85.7% | 92.3% |
+| Confirmshaming | 6 | 0 | 1 | 100.0% | 85.7% | 92.3% |
+| Pre-Ticked Opt-In / Add-On | 6 | 0 | 1 | 100.0% | 85.7% | 92.3% |
 
-> **Note on Real-World Generalization:** On live open-web sites with obfuscated DOMs or non-English phrasing, recall may be lower and edge-case false positives may occur. The built-in **"Not a Dark Pattern"** and **"+ Report Missed"** tools allow real users to log those cases for iterative refinement.
+### Error Analysis (Real-World Tradeoffs)
+* **False Positives (3/18 clean controls):** Legitimate time-bound text (e.g., *"Winter clearance ends Friday at 11:59 PM"* or *"library book expires in 02:30"*) triggered Fake Urgency rules because countdown/expiry patterns resemble artificial timers without server-side verification.
+* **False Negatives (7/42 deceptive samples):** Subtle or sarcastic microcopy lacking explicit opt-out/fee keywords (e.g., *"I'd rather keep guessing my finances alone"*, *"Checkout environmental & packaging adjustment: $7.99"*) was intentionally conservative to avoid high alert fatigue. Users can report these via **"+ Report Missed"** and **"Not a Dark Pattern"**.
 
 ---
 

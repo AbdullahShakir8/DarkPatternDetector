@@ -122,7 +122,7 @@ fs.writeFileSync(
 
 console.log("=== STN State Machine Tests ===");
 console.log(`PASSED (${stnResult.transitionsTested} transitions verified)`);
-console.log("\n=== Hybrid Engine Benchmark (42 Labelled Samples) ===");
+console.log(`\n=== Hybrid Engine Benchmark (${benchResult.totalSamples} Labelled Samples) ===`);
 console.log(`TP=${benchResult.confusion.tp} FP=${benchResult.confusion.fp} TN=${benchResult.confusion.tn} FN=${benchResult.confusion.fn}`);
 console.log(`Precision: ${benchResult.precision}% | Recall: ${benchResult.recall}% | F1: ${benchResult.f1}% | Accuracy: ${benchResult.accuracy}%`);
 console.log("\nPer-Category Metrics:");

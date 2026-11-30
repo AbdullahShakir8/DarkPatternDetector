@@ -27,6 +27,8 @@
   let activeTooltipId = null;
   let scanTimer = null;
   let lastScanMs = 0;
+  let lastRenderSignature = "";
+  let isRendering = false;
 
   function loadSettings() {
     return new Promise((resolve) => {
@@ -237,12 +239,32 @@
     setTimeout(() => toast.remove(), 3000);
   }
 
-  function renderOverlays() {
-    clearOverlays();
-    if (!settings.showOverlays || stn.getState() === STATES.PAUSED) return;
+  function getResultSignature(items) {
+    return items
+      .filter((r) => !dismissedIds.has(r.id))
+      .map((r) => `${r.finding.category}:${r.finding.snippet.slice(0, 40)}`)
+      .join("|");
+  }
+
+  function renderOverlays(force = false) {
+    // Never destroy an open tooltip during background rescans
+    if (activeTooltipId && !force) return;
 
     const visibleItems = currentResults.filter((r) => !dismissedIds.has(r.id));
-    if (visibleItems.length === 0) return;
+    const sig = getResultSignature(currentResults);
+    if (!force && sig === lastRenderSignature && shadowRoot) {
+      updateBadgePositions();
+      return;
+    }
+
+    isRendering = true;
+    clearOverlays();
+    lastRenderSignature = sig;
+
+    if (!settings.showOverlays || stn.getState() === STATES.PAUSED || visibleItems.length === 0) {
+      isRendering = false;
+      return;
+    }
 
     const root = ensureShadowRoot();
     const layer = root.getElementById("dpd-ui-layer");
@@ -266,28 +288,52 @@
       }
 
       const rect = el.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight || rect.width === 0) continue;
+      if (rect.width === 0 && rect.height === 0) continue;
 
       const badge = document.createElement("button");
       badge.type = "button";
       badge.className = `dpd-badge dpd-sev-${item.finding.severity}`;
+      badge.dataset.itemId = item.id;
       badge.setAttribute(
         "aria-label",
         `${item.finding.severityLabel} dark pattern warning: ${item.finding.name}. Press Enter for explanation and safer action.`
       );
       badge.textContent = `${item.finding.icon} ${item.finding.shortLabel}`;
-      const top = Math.max(6, Math.min(window.innerHeight - 28, rect.top - 10));
-      const left = Math.max(6, Math.min(window.innerWidth - 135, rect.right - 115));
-      badge.style.top = `${top}px`;
-      badge.style.left = `${left}px`;
+      positionBadge(badge, rect);
 
       badge.addEventListener("click", (e) => {
+        e.preventDefault();
         e.stopPropagation();
         openTooltip(item, badge.getBoundingClientRect());
       });
 
       layer.appendChild(badge);
     }
+    isRendering = false;
+  }
+
+  function positionBadge(badge, rect) {
+    if (rect.bottom < 0 || rect.top > window.innerHeight || rect.width === 0) {
+      badge.style.display = "none";
+      return;
+    }
+    badge.style.display = "inline-flex";
+    const top = Math.max(6, Math.min(window.innerHeight - 28, rect.top - 10));
+    const left = Math.max(6, Math.min(window.innerWidth - 140, rect.right - 120));
+    badge.style.top = `${top}px`;
+    badge.style.left = `${left}px`;
+  }
+
+  function updateBadgePositions() {
+    if (!shadowRoot) return;
+    const layer = shadowRoot.getElementById("dpd-ui-layer");
+    if (!layer) return;
+    layer.querySelectorAll(".dpd-badge").forEach((badge) => {
+      const item = currentResults.find((r) => r.id === badge.dataset.itemId);
+      if (item && item.element && document.contains(item.element)) {
+        positionBadge(badge, item.element.getBoundingClientRect());
+      }
+    });
   }
 
   function openTooltip(item, anchorRect) {
@@ -348,7 +394,8 @@
 
     tip.querySelector('[data-action="dismiss"]').addEventListener("click", () => {
       dismissedIds.add(item.id);
-      renderOverlays();
+      activeTooltipId = null;
+      renderOverlays(true);
       notifyBackground();
       showToast("Warning dismissed. Restore anytime from the extension popup.");
     });
@@ -356,7 +403,8 @@
     tip.querySelector('[data-action="report-fp"]').addEventListener("click", () => {
       reportFalsePositive(item);
       dismissedIds.add(item.id);
-      renderOverlays();
+      activeTooltipId = null;
+      renderOverlays(true);
       notifyBackground();
       showToast("False positive saved locally. Thank you for improving accuracy!");
     });
@@ -376,7 +424,8 @@
         cb.click();
       }
       dismissedIds.add(item.id);
-      renderOverlays();
+      activeTooltipId = null;
+      renderOverlays(true);
       notifyBackground();
       showToast("Pre-ticked add-on unchecked safely!");
     }
@@ -480,23 +529,34 @@
     }
   });
 
-  // Reposition badges cleanly on scroll/resize (debounced)
+  // Reposition badges cleanly on scroll/resize without destroying DOM or tooltips
   let posTimer = null;
   function reposition() {
     clearTimeout(posTimer);
     posTimer = setTimeout(() => {
-      if (!activeTooltipId) renderOverlays();
-    }, 120);
+      updateBadgePositions();
+    }, 60);
   }
   window.addEventListener("scroll", reposition, { passive: true });
   window.addEventListener("resize", reposition, { passive: true });
 
-  // Dynamic DOM updates (SPAs, delayed popups, cookie banners)
+  // Dynamic DOM updates: only rescan when new ELEMENT nodes are inserted (ignores 1-second timer text ticks!)
   const observer = new MutationObserver((mutations) => {
+    if (isRendering || activeTooltipId) return;
+    let hasNewElement = false;
     for (const m of mutations) {
-      if (m.target && m.target.id === "dpd-shadow-host") return;
+      if (m.target && (m.target.id === "dpd-shadow-host" || m.target.closest?.("[data-dpd-ui='true']"))) {
+        continue;
+      }
+      for (const node of m.addedNodes) {
+        if (node.nodeType === 1 && node.id !== "dpd-shadow-host" && !node.hasAttribute?.("data-dpd-ui")) {
+          hasNewElement = true;
+          break;
+        }
+      }
+      if (hasNewElement) break;
     }
-    scheduleScan();
+    if (hasNewElement) scheduleScan();
   });
   if (document.body) {
     observer.observe(document.body, { childList: true, subtree: true });
@@ -517,12 +577,15 @@
         return true;
       }
       if (msg.type === "RESCAN") {
+        activeTooltipId = null;
+        lastRenderSignature = "";
         runScan().then(() => sendResponse({ ok: true }));
         return true;
       }
       if (msg.type === "RESTORE_DISMISSED") {
         dismissedIds.clear();
-        renderOverlays();
+        activeTooltipId = null;
+        renderOverlays(true);
         notifyBackground();
         showToast("Restored dismissed warnings on this page.");
         sendResponse({ ok: true });
@@ -533,7 +596,7 @@
         if (target && target.element) {
           target.element.scrollIntoView({ behavior: "smooth", block: "center" });
           setTimeout(() => {
-            renderOverlays();
+            updateBadgePositions();
             openTooltip(target, target.element.getBoundingClientRect());
           }, 320);
         }

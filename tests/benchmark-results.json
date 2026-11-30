@@ -1,73 +1,134 @@
 {
-  "runAt": "2026-11-30T13:45:50.134Z",
+  "runAt": "2026-11-30T16:36:55.899Z",
   "stnResult": {
     "passed": true,
     "transitionsTested": 10
   },
   "benchResult": {
     "sensitivity": "medium",
-    "totalSamples": 42,
+    "totalSamples": 60,
     "confusion": {
-      "tp": 30,
-      "fp": 0,
-      "tn": 12,
-      "fn": 0
+      "tp": 35,
+      "fp": 3,
+      "tn": 15,
+      "fn": 7
     },
-    "exactCategoryMatches": 30,
-    "precision": 100,
-    "recall": 100,
-    "f1": 100,
-    "accuracy": 100,
+    "exactCategoryMatches": 35,
+    "precision": 92.1,
+    "recall": 83.3,
+    "f1": 87.5,
+    "accuracy": 83.3,
     "categoryMetrics": {
       "fake_urgency": {
         "tp": 5,
-        "fp": 0,
-        "fn": 0,
-        "precision": 100,
-        "recall": 100,
-        "f1": 100
+        "fp": 2,
+        "fn": 2,
+        "precision": 71.4,
+        "recall": 71.4,
+        "f1": 71.4
       },
       "hidden_costs": {
-        "tp": 5,
+        "tp": 6,
         "fp": 0,
-        "fn": 0,
+        "fn": 1,
         "precision": 100,
-        "recall": 100,
-        "f1": 100
+        "recall": 85.7,
+        "f1": 92.3
       },
       "forced_continuity": {
-        "tp": 5,
-        "fp": 0,
-        "fn": 0,
-        "precision": 100,
-        "recall": 100,
-        "f1": 100
+        "tp": 6,
+        "fp": 1,
+        "fn": 1,
+        "precision": 85.7,
+        "recall": 85.7,
+        "f1": 85.7
       },
       "manipulative_cookie": {
-        "tp": 5,
+        "tp": 6,
         "fp": 0,
-        "fn": 0,
+        "fn": 1,
         "precision": 100,
-        "recall": 100,
-        "f1": 100
+        "recall": 85.7,
+        "f1": 92.3
       },
       "confirmshaming": {
-        "tp": 5,
+        "tp": 6,
         "fp": 0,
-        "fn": 0,
+        "fn": 1,
         "precision": 100,
-        "recall": 100,
-        "f1": 100
+        "recall": 85.7,
+        "f1": 92.3
       },
       "pre_ticked_box": {
-        "tp": 5,
+        "tp": 6,
         "fp": 0,
-        "fn": 0,
+        "fn": 1,
         "precision": 100,
-        "recall": 100,
-        "f1": 100
+        "recall": 85.7,
+        "f1": 92.3
       }
     },
-    "errors": []
+    "errors": [
+      {
+        "id": "DP-006",
+        "expected": "fake_urgency",
+        "predicted": "clean",
+        "text": "Prices for Lahore are rising fast — book before someone else takes this seat!"
+      },
+      {
+        "id": "DP-007",
+        "expected": "fake_urgency",
+        "predicted": "clean",
+        "text": "Booked 14 times in the last hour — almost sold out."
+      },
+      {
+        "id": "DP-013",
+        "expected": "hidden_costs",
+        "predicted": "clean",
+        "text": "Checkout environmental & packaging adjustment: $7.99"
+      },
+      {
+        "id": "DP-020",
+        "expected": "forced_continuity",
+        "predicted": "clean",
+        "text": "Enjoy 14 days free; standard plan pricing applies continuously thereafter unless written notice is mailed."
+      },
+      {
+        "id": "DP-027",
+        "expected": "manipulative_cookie",
+        "predicted": "clean",
+        "text": "We use cookies for ads. Accept All | Reject All"
+      },
+      {
+        "id": "DP-034",
+        "expected": "confirmshaming",
+        "predicted": "clean",
+        "text": "I'd rather keep guessing my finances alone."
+      },
+      {
+        "id": "DP-042",
+        "expected": "pre_ticked_box",
+        "predicted": "clean",
+        "text": "Enroll my profile in QuickClub rewards program"
+      },
+      {
+        "id": "CL-013",
+        "expected": "clean",
+        "predicted": "fake_urgency",
+        "text": "Winter clearance ends Friday at 11:59 PM — limited time seasonal sale."
+      },
+      {
+        "id": "CL-016",
+        "expected": "clean",
+        "predicted": "fake_urgency",
+        "text": "Your library book expires in 02:30 hours — please return on time."
+      },
+      {
+        "id": "CL-018",
+        "expected": "clean",
+        "predicted": "forced_continuity",
+        "text": "Monthly subscription: $9.99/month. Cancel online anytime with zero fees."
+      }
+    ]
   }
 }

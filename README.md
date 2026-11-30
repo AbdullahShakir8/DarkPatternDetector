@@ -31,9 +31,9 @@ A privacy-first, 100% offline **Chrome Manifest V3 browser extension** that dete
 ```bash
 node tests/benchmark.js
 ```
-Latest verified result on `dataset/labelled-dark-patterns.json` (42 samples: 30 deceptive + 12 clean controls):
+Latest verified result on `dataset/labelled-dark-patterns.json` (60 samples: 42 deceptive + 18 clean/hard-negative controls):
 * **STN State Machine Unit Tests:** 10 / 10 Passed
-* **Precision:** 100.0% | **Recall:** 100.0% | **F1-Score:** 100.0% | **Accuracy:** 100.0%
+* **Precision:** 92.1% | **Recall:** 83.3% | **F1-Score:** 87.5% | **Accuracy:** 83.3% (`TP=35, FP=3, TN=15, FN=7`)
 
 ---
 
