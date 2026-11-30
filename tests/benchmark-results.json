@@ -1,0 +1,73 @@
+{
+  "runAt": "2026-11-30T13:45:50.134Z",
+  "stnResult": {
+    "passed": true,
+    "transitionsTested": 10
+  },
+  "benchResult": {
+    "sensitivity": "medium",
+    "totalSamples": 42,
+    "confusion": {
+      "tp": 30,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0
+    },
+    "exactCategoryMatches": 30,
+    "precision": 100,
+    "recall": 100,
+    "f1": 100,
+    "accuracy": 100,
+    "categoryMetrics": {
+      "fake_urgency": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100
+      },
+      "hidden_costs": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100
+      },
+      "forced_continuity": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100
+      },
+      "manipulative_cookie": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100
+      },
+      "confirmshaming": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100
+      },
+      "pre_ticked_box": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100
+      }
+    },
+    "errors": []
+  }
+}

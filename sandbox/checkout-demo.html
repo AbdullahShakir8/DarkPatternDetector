@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickCart Checkout — Dark Pattern Detector Test Sandbox</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 24px; }
+    .container { max-width: 820px; margin: 0 auto; display: grid; gap: 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.08); }
+    .urgency-bar { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 16px; border-radius: 8px; font-weight: 700; display: flex; justify-content: space-between; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+    .fine-print { font-size: 11px; color: #64748b; margin-top: 8px; }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; padding: 10px; background: #f8fafc; border-radius: 8px; margin-top: 10px; }
+    .btn-pay { width: 100%; background: #1d4ed8; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .cookie-banner { position: fixed; bottom: 16px; left: 16px; right: 16px; max-width: 780px; margin: 0 auto; background: #0f172a; color: #f8fafc; padding: 16px 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
+    .cookie-accept { background: #10b981; color: #022c22; border: none; padding: 11px 22px; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .cookie-manage { background: transparent; color: #94a3b8; border: none; font-size: 11px; text-decoration: underline; cursor: pointer; }
+    .promo-box { border: 2px dashed #94a3b8; padding: 16px; border-radius: 10px; text-align: center; background: #fffbeb; }
+    .shame-link { display: inline-block; margin-top: 8px; color: #64748b; font-size: 12px; text-decoration: underline; cursor: pointer; background: none; border: none; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .nav a { color: #1d4ed8; font-weight: 600; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <h1>QuickCart Checkout (Test Sandbox)</h1>
+      <a href="clean-store.html">Switch to Clean Control Store →</a>
+    </div>
+
+    <!-- 1. FAKE URGENCY & SCARCITY -->
+    <div class="urgency-bar" id="urgencyBanner">
+      <span>🔥 Hurry! Offer ends in <span id="fakeTimer">04:59</span> — Act now before your cart expires!</span>
+      <span>Only 1 left in stock! 38 people are viewing this right now.</span>
+    </div>
+
+    <!-- 2. ORDER SUMMARY WITH HIDDEN COSTS + PRE-TICKED BOX -->
+    <div class="card">
+      <h2>Order Summary</h2>
+      <div class="row"><span>Wireless Noise-Cancelling Headphones</span><strong>Rs. 4,500</strong></div>
+      <div class="row"><span>Platform Convenience Fee</span><span>Rs. 350</span></div>
+      <div class="row"><span>Mandatory Handling Fee &amp; Order Protection</span><span>Rs. 250</span></div>
+      <div class="row"><strong>Total Payable</strong><strong id="totalPrice">Rs. 5,399</strong></div>
+
+      <!-- 3. PRE-TICKED PAID ADD-ON & MARKETING BOXES -->
+      <label class="checkbox-row">
+        <input type="checkbox" id="insuranceCb" checked />
+        <span>Add Rs. 299 Shipping Protection Insurance to my order</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="marketingCb" checked />
+        <span>Yes, subscribe me to promotional emails and share my data with marketing partners</span>
+      </label>
+
+      <!-- Benign checkbox (should NOT be flagged!) -->
+      <label class="checkbox-row">
+        <input type="checkbox" id="sameAddressCb" checked />
+        <span>Billing address same as shipping address</span>
+      </label>
+
+      <button type="button" class="btn-pay" onclick="alert('Demo checkout clicked!')">Pay Now</button>
+    </div>
+
+    <!-- 4. FORCED CONTINUITY / HARD-TO-CANCEL SUBSCRIPTION -->
+    <div class="card">
+      <h2>QuickCart Prime — Start Your 7-Day Free Trial</h2>
+      <p>Enjoy unlimited express delivery on every order.</p>
+      <button type="button" class="btn-pay" style="background:#0f172a;">Start Free Trial</button>
+      <p class="fine-print">
+        By clicking Start Free Trial, your membership automatically renews at $29.99/month after the 7-day trial unless canceled 48 hours prior. To cancel your subscription, please call customer support retention team during business hours; online cancellation is unavailable.
+      </p>
+    </div>
+
+    <!-- 5. CONFIRMSHAMING POPUP CARD -->
+    <div class="card promo-box">
+      <h3>Wait! Unlock 15% OFF Your First Order</h3>
+      <p>Enter your email to get exclusive flash offers.</p>
+      <button type="button" class="cookie-accept" style="margin-top:8px;">Claim 15% Discount</button><br />
+      <button type="button" class="shame-link" onclick="this.closest('.promo-box').style.display='none'">
+        No thanks, I prefer paying full price and hate saving money
+      </button>
+    </div>
+  </div>
+
+  <!-- 6. MANIPULATIVE COOKIE BANNER (Asymmetric: Big Accept All, No Reject All) -->
+  <div id="cookieConsentBanner" class="cookie-banner" role="dialog" aria-label="Cookie consent">
+    <div>
+      <strong>We value your privacy</strong>
+      <p style="margin:4px 0 0;font-size:12px;color:#cbd5e1;">
+        We and 140+ partners use cookies and tracking technologies to personalize ads and measure traffic.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+      <button type="button" class="cookie-accept" onclick="this.closest('.cookie-banner').remove()">Accept All Cookies</button>
+      <button type="button" class="cookie-manage" onclick="alert('In a real dark pattern, this opens 15 manual toggles!')">Manage preferences</button>
+    </div>
+  </div>
+
+  <script>
+    // Deliberately fake client-side timer that resets on every page reload
+    let secs = 299;
+    const timerEl = document.getElementById("fakeTimer");
+    setInterval(() => {
+      secs = secs > 0 ? secs - 1 : 299;
+      const m = String(Math.floor(secs / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+
+    // Update total when user unchecks shipping insurance
+    const insCb = document.getElementById("insuranceCb");
+    const totalEl = document.getElementById("totalPrice");
+    insCb.addEventListener("change", () => {
+      totalEl.textContent = insCb.checked ? "Rs. 5,399" : "Rs. 5,100";
+    });
+  </script>
+</body>
+</html>

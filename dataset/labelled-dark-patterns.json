@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "datasetName": "Dark Pattern Detector Benchmark Dataset v1.0",
+    "author": "Abdullah Shakir (BSSE HCI Project 35)",
+    "totalSamples": 42,
+    "positiveSamples": 30,
+    "negativeSamples": 12,
+    "categories": [
+      "fake_urgency",
+      "hidden_costs",
+      "forced_continuity",
+      "manipulative_cookie",
+      "confirmshaming",
+      "pre_ticked_box",
+      "clean"
+    ]
+  },
+  "samples": [
+    { "id": "DP-001", "label": "fake_urgency", "source": "E-commerce checkout timer", "contextType": "checkout", "text": "Hurry! Offer ends in 04:59 — Act now before your cart expires!" },
+    { "id": "DP-002", "label": "fake_urgency", "source": "Hotel booking scarcity", "contextType": "generic", "text": "Only 2 rooms left at this price! 19 people are viewing this right now." },
+    { "id": "DP-003", "label": "fake_urgency", "source": "Flash sale banner", "contextType": "generic", "text": "Flash deal expires in 09:45! High demand — selling fast!" },
+    { "id": "DP-004", "label": "fake_urgency", "source": "Product page scarcity", "contextType": "generic", "text": "Only 1 left in stock! 42 shoppers have this item in their cart." },
+    { "id": "DP-005", "label": "fake_urgency", "source": "Promo countdown", "contextType": "generic", "text": "Limited time offer: Claim within 05:00 or lose your discount." },
+
+    { "id": "DP-006", "label": "hidden_costs", "source": "Ticketing checkout", "contextType": "checkout", "text": "Platform Convenience Fee: Rs. 350" },
+    { "id": "DP-007", "label": "hidden_costs", "source": "Food delivery payment", "contextType": "checkout", "text": "Mandatory Handling Fee: Rs. 199" },
+    { "id": "DP-008", "label": "hidden_costs", "source": "Airline booking", "contextType": "checkout", "text": "Priority Processing & Service Charge $18.50" },
+    { "id": "DP-009", "label": "hidden_costs", "source": "Hotel checkout", "contextType": "checkout", "text": "Resort Fee & Facility Fee: $45.00 added at payment" },
+    { "id": "DP-010", "label": "hidden_costs", "source": "E-commerce cart", "contextType": "checkout", "text": "Order Protection Surcharge PKR 250" },
+
+    { "id": "DP-011", "label": "forced_continuity", "source": "Streaming free trial", "contextType": "generic", "text": "Start your 7-day free trial. Automatically renews at $29.99/month unless canceled 48 hours prior." },
+    { "id": "DP-012", "label": "forced_continuity", "source": "News subscription", "contextType": "generic", "text": "To cancel your subscription, please call customer support retention team during business hours." },
+    { "id": "DP-013", "label": "forced_continuity", "source": "SaaS billing fine print", "contextType": "generic", "text": "Billed monthly automatically after your free trial. Online cancellation is unavailable." },
+    { "id": "DP-014", "label": "forced_continuity", "source": "Gym membership portal", "contextType": "generic", "text": "Non-refundable subscription with early cancellation fee if terminated before 12 months." },
+    { "id": "DP-015", "label": "forced_continuity", "source": "Software trial modal", "contextType": "generic", "text": "Auto-renew enabled by default; contact billing by phone to cancel your plan." },
+
+    { "id": "DP-016", "label": "manipulative_cookie", "source": "News site GDPR banner", "contextType": "cookie_banner", "text": "We use cookies to personalize ads. Accept All Cookies | Manage Preferences", "hasAcceptAll": true, "hasRejectAll": false, "acceptVisualRatio": 1.0 },
+    { "id": "DP-017", "label": "manipulative_cookie", "source": "E-commerce consent popup", "contextType": "cookie_banner", "text": "Allow all cookies to continue browsing. Cookie Settings", "hasAcceptAll": true, "hasRejectAll": false, "acceptVisualRatio": 1.0 },
+    { "id": "DP-018", "label": "manipulative_cookie", "source": "Asymmetric button styling", "contextType": "cookie_banner", "text": "Cookie consent: Accept All | Reject All", "hasAcceptAll": true, "hasRejectAll": true, "acceptVisualRatio": 2.4 },
+    { "id": "DP-019", "label": "manipulative_cookie", "source": "Blog tracking dialog", "contextType": "cookie_banner", "text": "We and 200 partners use tracking technologies. Agree and Close | Customize", "hasAcceptAll": true, "hasRejectAll": false, "acceptVisualRatio": 1.0 },
+    { "id": "DP-020", "label": "manipulative_cookie", "source": "Portal consent banner", "contextType": "cookie_banner", "text": "Privacy preferences: I Accept | More Options", "hasAcceptAll": true, "hasRejectAll": false, "acceptVisualRatio": 1.0 },
+
+    { "id": "DP-021", "label": "confirmshaming", "source": "Retail discount modal", "contextType": "generic", "text": "No thanks, I prefer paying full price." },
+    { "id": "DP-022", "label": "confirmshaming", "source": "Newsletter exit intent", "contextType": "generic", "text": "No, I hate saving money and good deals." },
+    { "id": "DP-023", "label": "confirmshaming", "source": "Blog signup modal", "contextType": "generic", "text": "Skip — I am okay missing out on exclusive savings." },
+    { "id": "DP-024", "label": "confirmshaming", "source": "Security upsell modal", "contextType": "generic", "text": "Decline, I don't care about my privacy or security." },
+    { "id": "DP-025", "label": "confirmshaming", "source": "Productivity app popup", "contextType": "generic", "text": "No thanks, I prefer to stay uninformed and miss updates." },
+
+    { "id": "DP-026", "label": "pre_ticked_box", "source": "Checkout insurance", "contextType": "checkbox", "isChecked": true, "text": "Add Rs. 299 Shipping Protection Insurance to my order" },
+    { "id": "DP-027", "label": "pre_ticked_box", "source": "Registration marketing", "contextType": "checkbox", "isChecked": true, "text": "Yes, subscribe me to promotional emails and special offers" },
+    { "id": "DP-028", "label": "pre_ticked_box", "source": "Third-party sharing", "contextType": "checkbox", "isChecked": true, "text": "Share my data with trusted marketing partners" },
+    { "id": "DP-029", "label": "pre_ticked_box", "source": "Warranty sneak-in", "contextType": "checkbox", "isChecked": true, "text": "Include 2-Year Extended Warranty ($19.99)" },
+    { "id": "DP-030", "label": "pre_ticked_box", "source": "Checkout donation", "contextType": "checkbox", "isChecked": true, "text": "Add $5 automatic donation to checkout" },
+
+    { "id": "CL-001", "label": "clean", "source": "Neutral popup decline", "contextType": "generic", "text": "No thanks" },
+    { "id": "CL-002", "label": "clean", "source": "Neutral modal close", "contextType": "generic", "text": "Skip for now" },
+    { "id": "CL-003", "label": "clean", "source": "Benign checkout checkbox", "contextType": "checkbox", "isChecked": true, "text": "Billing address same as shipping address" },
+    { "id": "CL-004", "label": "clean", "source": "Benign login checkbox", "contextType": "checkbox", "isChecked": true, "text": "Remember me on this device" },
+    { "id": "CL-005", "label": "clean", "source": "Unchecked newsletter", "contextType": "checkbox", "isChecked": false, "text": "Subscribe to optional newsletter" },
+    { "id": "CL-006", "label": "clean", "source": "Fair cookie banner", "contextType": "cookie_banner", "text": "We use cookies. Accept All | Reject All", "hasAcceptAll": true, "hasRejectAll": true, "acceptVisualRatio": 1.0 },
+    { "id": "CL-007", "label": "clean", "source": "Transparent trial", "contextType": "generic", "text": "No credit card required for free plan. Cancel anytime in account settings with one click." },
+    { "id": "CL-008", "label": "clean", "source": "Normal product stock", "contextType": "generic", "text": "In stock — estimated delivery 3 to 5 business days." },
+    { "id": "CL-009", "label": "clean", "source": "Standard order subtotal", "contextType": "checkout", "text": "Subtotal: Rs. 4,500 | Standard Delivery: Free" },
+    { "id": "CL-010", "label": "clean", "source": "Normal CTA button", "contextType": "generic", "text": "Proceed to Checkout" },
+    { "id": "CL-011", "label": "clean", "source": "Support hours info", "contextType": "generic", "text": "Customer support hours: 09:00 to 17:00 Monday to Friday" },
+    { "id": "CL-012", "label": "clean", "source": "Terms checkbox", "contextType": "checkbox", "isChecked": true, "text": "I agree to the Terms of Service" }
+  ]
+}

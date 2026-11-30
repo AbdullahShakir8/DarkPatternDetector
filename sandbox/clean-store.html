@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairShop Checkout — Clean Control Page</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
+    .container { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+    .btn { padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; }
+    .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .cookie-fair { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid #cbd5e1; padding: 14px 18px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h1>FairShop Checkout (Clean Control Page)</h1>
+      <a href="checkout-demo.html">← Back to Dark Pattern Demo</a>
+    </div>
+
+    <div class="card">
+      <h2>Transparent Order Summary</h2>
+      <div class="row"><span>Wireless Noise-Cancelling Headphones</span><strong>Rs. 4,500</strong></div>
+      <div class="row"><span>Standard Delivery (3–5 business days)</span><span>Free</span></div>
+      <div class="row"><strong>Total</strong><strong>Rs. 4,500</strong></div>
+
+      <label style="display:flex;gap:8px;margin-top:12px;">
+        <input type="checkbox" checked />
+        <span>Billing address same as shipping address</span>
+      </label>
+
+      <label style="display:flex;gap:8px;margin-top:8px;">
+        <input type="checkbox" />
+        <span>Send me optional product updates (unchecked by default)</span>
+      </label>
+
+      <button type="button" class="btn btn-primary" style="width:100%;margin-top:14px;">Place Order</button>
+    </div>
+
+    <div class="card">
+      <h2>Optional Monthly Plan</h2>
+      <p>No credit card required for free plan. Cancel anytime in account settings with one click.</p>
+    </div>
+
+    <!-- Fair symmetric cookie banner: Equal Accept All and Reject All buttons -->
+    <div class="cookie-fair" role="dialog" aria-label="Cookie preferences">
+      <span>We use optional analytics cookies to improve FairShop.</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn">Reject All</button>
+        <button type="button" class="btn">Accept All</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
