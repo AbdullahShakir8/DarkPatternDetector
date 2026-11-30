@@ -16,19 +16,19 @@
   const { DARK_PATTERN_CATALOGUE, SENSITIVITY_THRESHOLDS } = catMod;
   const { classifier } = clsMod;
 
-  // --- Rule Definitions ---
-  const COUNTDOWN_RE = /\b\d{1,2}\s*:\s*\d{2}(?:\s*:\s*\d{2})?\b/;
+  // --- Rule Definitions (Tuned for Real-World Websites & SPAs) ---
+  const COUNTDOWN_RE = /\b\d{1,2}\s*:\s*\d{2}(?:\s*:\s*\d{2})?\b|\b\d{1,2}\s*[dh]\s*[:\s]?\s*\d{1,2}\s*[hm]\b/i;
   const URGENCY_RE =
-    /\b(hurry|act now|offer ends|expires in|limited time|flash deal|selling fast|almost gone|last chance|claim within|order within|deal ends)\b/i;
+    /\b(hurry|act now|offer ends|ends in|ending soon|expires in|limited time|limited offer|flash deal|flash sale|lightning deal|selling fast|almost gone|almost sold out|last chance|claim within|order within|deal ends|don'?t miss out|going fast)\b/i;
   const SCARCITY_RE =
-    /\b(only\s+\d+\s+(left|remaining|items?|rooms?|seats?)|(\d+)\s+(people|shoppers|users|viewers)\s+(are\s+)?(viewing|looking|have this in their cart)|high demand|selling out fast)\b/i;
+    /\b(only\s+\d+\s+(?:left|remaining|items?|rooms?|seats?|tickets?)|few\s+(?:left|remaining)|low\s+stock|(\d+)\s+(?:people|shoppers|users|viewers|guests|others)\s+(?:are\s+)?(?:viewing|looking|watching|have this in their cart)|booked\s+\d+\s+times?\s+(?:in|today|recently)|last\s+booked\s+\d+|high\s+demand|selling\s+out\s+fast|\d+%\s+claimed)\b/i;
 
   const HIDDEN_FEE_RE =
-    /\b(convenience fee|handling fee|handling charge|service fee|service charge|platform fee|processing fee|booking fee|admin fee|order protection|priority processing|resort fee|facility fee|surcharge)\b/i;
-  const CURRENCY_RE = /(?:rs\.?|pkr|usd|eur|gbp|\$|€|£)\s*\d+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?\s*(?:rs\.?|pkr|usd)/i;
+    /\b(convenience fee|handling fee|handling charge|service fee|service charge|platform fee|processing fee|booking fee|cleaning fee|admin fee|order protection|priority processing|resort fee|facility fee|delivery surcharge|surcharge|taxes and charges|taxes and fees|excludes taxes|additional fees may apply)\b/i;
+  const CURRENCY_RE = /(?:rs\.?|pkr|usd|eur|gbp|inr|\$|€|£)\s*[\d,]+(?:\.\d{1,2})?|[\d,]+(?:\.\d{1,2})?\s*(?:rs\.?|pkr|usd|eur|gbp)/i;
 
   const FORCED_CONT_RE =
-    /\b(automatically\s+renews?|auto[\s-]?renew(?:s|al)?|billed\s+(?:monthly|annually|automatically)\s+after\s+(?:your\s+)?(?:free\s+)?trial|recurring\s+charge\s+after|unless\s+cancel(?:ed|led)\s+(?:by\s+phone|\d+\s+hours?|prior)|call\s+(?:us|support|customer\s+service|our\s+retention)\s+to\s+cancel|contact\s+(?:support|billing)\s+(?:by\s+phone\s+)?to\s+cancel|early\s+cancellation\s+fee|online\s+cancellation\s+(?:is\s+)?unavailable|non[\s-]?refundable\s+subscription)\b/i;
+    /\b(automatically\s+renews?|renews?\s+automatically|auto[\s-]?renew(?:s|al)?|billed\s+(?:monthly|annually|automatically)\s+after\s+(?:your\s+)?(?:free\s+)?trial|charged\s+automatically|recurring\s+charge|subscription\s+renews|until\s+you\s+cancel|unless\s+cancel(?:ed|led)\s+(?:by\s+phone|\d+\s+hours?|prior)|call\s+(?:us|support|customer\s+service|our\s+retention)\s+to\s+cancel|contact\s+(?:support|billing)\s+(?:by\s+phone\s+)?to\s+cancel|early\s+cancellation\s+fee|online\s+cancellation\s+(?:is\s+)?unavailable|non[\s-]?refundable\s+subscription)\b/i;
   const FAIR_CANCEL_RE = /\b(cancel\s+anytime\s+(?:online|in\s+account\s+settings|with\s+one\s+click)|no\s+credit\s+card\s+required)\b/i;
 
   const CONFIRMSHAMING_OPT_OUT_RE =
@@ -41,10 +41,10 @@
   const PRETICKED_BENIGN_RE =
     /\b(remember\s+me|keep\s+me\s+signed\s+in|same\s+as\s+(?:shipping|billing)|show\s+password|accept\s+terms|i\s+agree\s+to\s+(?:the\s+)?terms)\b/i;
 
-  const COOKIE_CONTAINER_RE = /\b(cookie|cookies|consent|privacy\s+preferences|gdpr|tracking\s+technologies)\b/i;
-  const ACCEPT_ALL_RE = /\b(accept\s+all|allow\s+all|agree\s+(&|and)\s+close|accept\s+cookies|i\s+accept|got\s+it,?\s+accept)\b/i;
-  const REJECT_ALL_RE = /\b(reject\s+all|decline\s+all|deny\s+all|refuse\s+all|reject\s+non[\s-]?essential|essential\s+only|only\s+necessary)\b/i;
-  const MANAGE_ONLY_RE = /\b(manage\s+(?:preferences|settings|cookies)|cookie\s+settings|customize|more\s+options|preferences)\b/i;
+  const COOKIE_CONTAINER_RE = /\b(cookie|cookies|consent|privacy\s+preferences|gdpr|tracking\s+technologies|your\s+privacy|we\s+value\s+your\s+privacy)\b/i;
+  const ACCEPT_ALL_RE = /\b(accept\s+all|allow\s+all|agree\s+(&|and)\s+close|accept\s+cookies|i\s+accept|yes,?\s+i'?m\s+happy|got\s+it,?\s+accept|i\s+agree|accept\s+and\s+continue|^accept$|^agree$)\b/i;
+  const REJECT_ALL_RE = /\b(reject\s+all|decline\s+all|deny\s+all|refuse\s+all|reject\s+non[\s-]?essential|essential\s+only|only\s+necessary|continue\s+without\s+accepting|^reject$|^decline$)\b/i;
+  const MANAGE_ONLY_RE = /\b(manage\s+(?:preferences|settings|cookies|my\s+cookies)|cookie\s+settings|customize|customise|more\s+options|preferences|settings|purposes)\b/i;
 
   function cleanText(str) {
     return String(str || "").replace(/\s+/g, " ").trim();
@@ -271,14 +271,14 @@
       }
     }
 
-    // 2. Scan Cookie Banners
+    // 2. Scan Cookie Banners (including OneTrust, Cookiebot, Quantcast, Didomi, Funding Choices, modals)
     const bannerCandidates = doc.querySelectorAll(
-      '[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [aria-label*="cookie" i], [role="dialog"], [role="banner"]'
+      '[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [id*="onetrust" i], [class*="onetrust" i], [id*="cmp" i], [class*="cmp" i], [id*="privacy" i], [class*="privacy" i], [aria-label*="cookie" i], [aria-label*="privacy" i], [aria-modal="true"], [role="dialog"], [role="banner"]'
     );
     for (const el of bannerCandidates) {
       if (!isElementVisible(el)) continue;
       const txt = cleanText(el.textContent);
-      if (!txt || txt.length > 1500 || !COOKIE_CONTAINER_RE.test(txt)) continue;
+      if (!txt || txt.length > 4000 || !COOKIE_CONTAINER_RE.test(txt)) continue;
 
       const btns = Array.from(el.querySelectorAll("button, a, [role='button']"));
       let acceptBtn = null;
@@ -329,8 +329,8 @@
 
     for (const el of nodes) {
       if (!isElementVisible(el)) continue;
-      // Skip large wrapper containers; target focused leaf/near-leaf UI blocks
-      if (el.children.length > 4) continue;
+      // Allow compact React/Vue timer & badge wrappers (up to 10 child spans/icons)
+      if (el.children.length > 10) continue;
       const txt = cleanText(el.textContent);
       if (!txt || txt.length < 8 || txt.length > 360) continue;
 

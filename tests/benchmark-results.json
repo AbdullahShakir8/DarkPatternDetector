@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-30T16:36:55.899Z",
+  "runAt": "2026-11-30T17:00:08.635Z",
   "stnResult": {
     "passed": true,
     "transitionsTested": 10
@@ -8,24 +8,24 @@
     "sensitivity": "medium",
     "totalSamples": 60,
     "confusion": {
-      "tp": 35,
+      "tp": 36,
       "fp": 3,
       "tn": 15,
-      "fn": 7
+      "fn": 6
     },
-    "exactCategoryMatches": 35,
-    "precision": 92.1,
-    "recall": 83.3,
-    "f1": 87.5,
-    "accuracy": 83.3,
+    "exactCategoryMatches": 36,
+    "precision": 92.3,
+    "recall": 85.7,
+    "f1": 88.9,
+    "accuracy": 85,
     "categoryMetrics": {
       "fake_urgency": {
-        "tp": 5,
+        "tp": 6,
         "fp": 2,
-        "fn": 2,
-        "precision": 71.4,
-        "recall": 71.4,
-        "f1": 71.4
+        "fn": 1,
+        "precision": 75,
+        "recall": 85.7,
+        "f1": 80
       },
       "hidden_costs": {
         "tp": 6,
@@ -74,12 +74,6 @@
         "expected": "fake_urgency",
         "predicted": "clean",
         "text": "Prices for Lahore are rising fast — book before someone else takes this seat!"
-      },
-      {
-        "id": "DP-007",
-        "expected": "fake_urgency",
-        "predicted": "clean",
-        "text": "Booked 14 times in the last hour — almost sold out."
       },
       {
         "id": "DP-013",

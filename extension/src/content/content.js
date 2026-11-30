@@ -614,4 +614,7 @@
   }
 
   runScan();
+  // Catch delayed SPA hydration (React/Vue/Next.js banners, flash-sale timers & popups)
+  setTimeout(() => { if (!activeTooltipId) runScan(); }, 1800);
+  setTimeout(() => { if (!activeTooltipId) runScan(); }, 4000);
 })();
