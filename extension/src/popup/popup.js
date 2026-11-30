@@ -336,6 +336,39 @@
 
       chrome.tabs.sendMessage(activeTab.id, { type: "GET_STATE" }, (res) => {
         if (chrome.runtime.lastError || !res) {
+          // Tab was likely already open before extension reload — inject content scripts on demand!
+          if (chrome.scripting && /^https?:/i.test(currentUrl)) {
+            els.bannerTitle.textContent = "Scanning page…";
+            els.bannerMeta.textContent = `Injecting local scanner into ${currentDomain}…`;
+            chrome.scripting.executeScript(
+              {
+                target: { tabId: activeTab.id },
+                files: [
+                  "src/shared/catalogue.js",
+                  "src/shared/state-machine.js",
+                  "src/engine/classifier.js",
+                  "src/engine/detector.js",
+                  "src/content/content.js",
+                ],
+              },
+              () => {
+                if (chrome.runtime.lastError) {
+                  setRestrictedState();
+                  return;
+                }
+                setTimeout(() => {
+                  chrome.tabs.sendMessage(activeTab.id, { type: "GET_STATE" }, (res2) => {
+                    if (chrome.runtime.lastError || !res2) {
+                      setRestrictedState();
+                      return;
+                    }
+                    renderDetections(res2);
+                  });
+                }, 450);
+              }
+            );
+            return;
+          }
           setRestrictedState();
           return;
         }

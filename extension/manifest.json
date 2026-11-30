@@ -5,7 +5,8 @@
   "description": "Detects deceptive UI dark patterns in real time with non-intrusive, WCAG-accessible warnings, safer actions, and researcher dataset export. 100% offline and privacy-first.",
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "scripting"
   ],
   "icons": {
     "16": "icons/icon16.png",
