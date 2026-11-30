@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Pattern Detector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="shield" aria-hidden="true">🛡️</span>
+      <div>
+        <h1>Dark Pattern Detector</h1>
+        <p class="subtitle">100% Local • Privacy-First</p>
+      </div>
+    </div>
+    <span id="statusPill" class="pill pill-active" role="status">Active</span>
+  </header>
+
+  <section id="summaryBanner" class="banner banner-clean" aria-live="polite">
+    <div class="banner-title" id="bannerTitle">Scanning page…</div>
+    <div class="banner-meta" id="bannerMeta">Checking DOM &amp; text patterns locally</div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Extension views">
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="detections">
+      Detections (<span id="tabCount">0</span>)
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="researcher">
+      Researcher
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="settings">
+      Settings
+    </button>
+  </nav>
+
+  <main class="main">
+    <!-- TAB 1: DETECTIONS -->
+    <section id="panel-detections" class="panel active" role="tabpanel">
+      <div id="findingsList" class="card-list"></div>
+
+      <div id="reportMissedBox" class="form-card hidden" aria-label="Report missed dark pattern">
+        <div class="form-head">
+          <h2>Report Missed Pattern</h2>
+          <button type="button" id="cancelMissedBtn" class="btn-ghost">Cancel</button>
+        </div>
+        <label class="field">
+          <span>Category</span>
+          <select id="missedCategory">
+            <option value="fake_urgency">Fake Urgency / Scarcity</option>
+            <option value="hidden_costs">Hidden Checkout Fee</option>
+            <option value="forced_continuity">Forced Continuity / Hard to Cancel</option>
+            <option value="manipulative_cookie">Manipulative Cookie Banner</option>
+            <option value="confirmshaming">Confirmshaming</option>
+            <option value="pre_ticked_box">Pre-Ticked Opt-In / Add-On</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Deceptive text or description</span>
+          <textarea id="missedNotes" rows="3" placeholder="Paste the manipulative text or describe what was missed…"></textarea>
+        </label>
+        <p class="hint">Saved locally on your device. Never sent to external servers.</p>
+        <button type="button" id="submitMissedBtn" class="btn btn-primary full">Save Report Locally</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: RESEARCHER MODE -->
+    <section id="panel-researcher" class="panel" role="tabpanel">
+      <div class="res-stats">
+        <span id="resStatsText">0 captured examples</span>
+        <div class="res-actions">
+          <button type="button" id="exportJsonBtn" class="btn btn-primary">Export JSON</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-dark">Export CSV</button>
+        </div>
+      </div>
+
+      <div id="researchLogList" class="card-list compact"></div>
+
+      <div id="clearConfirmBox" class="confirm-box hidden" role="alertdialog" aria-label="Confirm clear log">
+        <p>Clear all captured researcher entries? This cannot be undone.</p>
+        <div class="btn-row">
+          <button type="button" id="cancelClearBtn" class="btn btn-sec">Cancel</button>
+          <button type="button" id="confirmClearBtn" class="btn btn-danger">Yes, Clear Log</button>
+        </div>
+      </div>
+
+      <div class="res-footer">
+        <button type="button" id="clearLogBtn" class="btn btn-danger-outline">Clear Log</button>
+        <span id="fpCountText" class="hint">0 false positives logged</span>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS -->
+    <section id="panel-settings" class="panel" role="tabpanel">
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">In-Page Warning Badges</div>
+          <div class="setting-desc">Show subtle Shadow-DOM badges next to flagged elements</div>
+        </div>
+        <input type="checkbox" id="toggleOverlays" aria-label="Toggle in-page warning badges" />
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Researcher Auto-Logging</div>
+          <div class="setting-desc">Automatically save detected patterns for JSON/CSV export</div>
+        </div>
+        <input type="checkbox" id="toggleResearcher" aria-label="Toggle researcher auto-logging" />
+      </div>
+
+      <label class="field">
+        <span class="setting-title">Detection Sensitivity</span>
+        <select id="sensitivitySelect">
+          <option value="low">Low (High-confidence warnings only)</option>
+          <option value="medium">Medium (Recommended balance)</option>
+          <option value="high">High (Catch subtle patterns)</option>
+        </select>
+      </label>
+
+      <div class="privacy-card">
+        <strong>Privacy Guarantee:</strong> All DOM rules and the Naive Bayes text classifier run 100% locally in your browser. Zero browsing history or page text leaves your device.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button type="button" id="openMissedBtn" class="btn btn-sec">+ Report Missed</button>
+    <button type="button" id="restoreBtn" class="btn btn-ghost hidden">Restore Dismissed</button>
+    <button type="button" id="pauseSiteBtn" class="btn btn-dark">Pause Site</button>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
